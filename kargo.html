@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kargom Nerede? - Taner Tabela</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body ontouchstart="">
+  <div id="global-top-bar"></div>
+  <header class="main-header">
+    <div class="container header-container">
+      <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <a href="index.html" class="logo-svg-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" height="100%">
+          <defs>
+            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#3b82f6" />
+              <stop offset="100%" stop-color="#8b5cf6" />
+            </linearGradient>
+          </defs>
+          <g transform="translate(15, 15)">
+            <path
+              d="M 40,15 C 20,15 15,35 15,60 C 15,90 35,95 50,85 L 50,65 C 40,75 30,68 30,60 L 30,40 L 55,40 L 55,20 L 30,20 L 30,0 L 15,10 Z"
+              fill="#1a365d" />
+            <polygon points="5,20 20,5 25,25" fill="url(#logoGrad)" />
+            <polygon points="0,35 12,25 15,45" fill="#3b82f6" opacity="0.8" />
+            <polygon points="18,48 28,35 30,55" fill="#8b5cf6" opacity="0.9" />
+          </g>
+          <text x="85" y="45" font-family="'Montserrat', sans-serif" font-size="44" font-weight="800" fill="#1a365d"
+            letter-spacing="4">
+            TANER
+          </text>
+          <text x="88" y="80" font-family="'Montserrat', sans-serif" font-size="32" font-weight="300" fill="#64748b"
+            letter-spacing="10">
+            TABELA
+          </text>
+          <text x="90" y="105" font-family="'Brush Script MT', 'Segoe Script', cursive" font-size="18" font-weight="600"
+            fill="url(#logoGrad)" font-style="italic">
+            Türkiye'nin Tabela Mağazası
+          </text>
+        </svg>
+      </a>
+
+      <div class="search-wrapper" style="position: relative; width: 100%; max-width: 450px">
+        <form id="globalSearchForm" class="search-box-modern">
+          <input type="text" id="globalSearchInput" name="q" placeholder="Tabela, neon, eczane ara..."
+            autocomplete="off" required />
+          <button type="submit">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </form>
+
+        <div id="liveSearchResults" class="live-search-dropdown"></div>
+      </div>
+
+      <nav class="quick-links-modern">
+        <a href="index.html"><i class="fa-solid fa-house"></i> Anasayfa</a>
+        <a href="kargo.html" class="active"><i class="fa-solid fa-truck-fast"></i> Kargom Nerede?</a>
+        <a href="yardim.html"><i class="fa-solid fa-circle-question"></i> Yardım</a>
+      <a href="siparislerim.html"><i class="fa-solid fa-box"></i> Siparişlerim</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="giris.html" class="action-btn-modern" id="profilIkonu" title="Giriş Yap"
+          style="display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: inherit;">
+          <i class="fa-regular fa-user"></i>
+        </a>
+
+        <a href="#" class="nav-cart-btn" onclick="openCart(); return false;">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span id="navCartCount" class="cart-badge">0</span>
+        </a>
+      </div>
+    </div>
+
+    <nav class="mobile-dropdown" id="mobileDropdown">
+      <a href="index.html"><i class="fa-solid fa-house"></i> Anasayfa</a>
+      <a href="kargo.html"><i class="fa-solid fa-truck-fast"></i> Kargom Nerede?</a>
+      <a href="yardim.html"><i class="fa-solid fa-circle-question"></i> Yardım</a>
+      <a href="siparislerim.html"><i class="fa-solid fa-box"></i> Siparişlerim</a>
+    </nav>
+  </header>
+
+
+  <main class="cargo-tracking-pro container" style="min-height: 60vh">
+    <div class="tracking-pro-wrapper">
+      <div class="tracking-info-side">
+        <div class="tracking-icon-badge">
+          <i class="fa-solid fa-box-open"></i>
+        </div>
+        <h2>Kargonuz Nerede?</h2>
+        <p>
+          Sipariş numaranız ve e-posta adresiniz ile kargonuzun anlık
+          durumunu, hangi aşamada olduğunu ve tahmini teslimat süresini hemen
+          öğrenin.
+        </p>
+
+        <ul class="tracking-features">
+          <li><i class="fa-solid fa-check-circle"></i> Anlık Konum Takibi</li>
+          <li>
+            <i class="fa-solid fa-check-circle"></i> SMS ve E-posta
+            Bildirimleri
+          </li>
+          <li>
+            <i class="fa-solid fa-check-circle"></i> %100 Güvenli Teslimat
+          </li>
+        </ul>
+      </div>
+
+      <div class="tracking-form-side">
+        <div class="pro-card">
+          <h3>Sipariş Sorgulama</h3>
+          <hr class="pro-divider" />
+
+          <form id="kargoTakipForm" class="tracking-pro-form">
+            <div class="input-group-pro">
+              <label for="orderNo">Sipariş Numaranız</label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-hashtag input-icon"></i>
+                <input type="text" id="orderNo" name="orderNo" placeholder="Örn: TNR-12345678" required />
+              </div>
+            </div>
+
+            <div class="input-group-pro">
+              <label for="customerEmail">E-posta Adresiniz</label>
+              <div class="input-wrapper">
+                <i class="fa-regular fa-envelope input-icon"></i>
+                <input type="email" id="customerEmail" name="customerEmail"
+                  placeholder="Siparişte kullandığınız e-posta" required />
+              </div>
+            </div>
+
+            <button type="submit" id="btnSorgula" class="btn-pro-submit">
+              <span>Sorgula</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+            <div class="form-footer-note">
+              <i class="fa-solid fa-circle-info"></i> Sipariş numaranızı
+              faturanızda veya onay e-postanızda bulabilirsiniz.
+            </div>
+          </form>
+
+          <div id="kargoSonucAlani" style="
+                display: none;
+                margin-top: 25px;
+                padding: 20px;
+                border-radius: 10px;
+                background: #f0fdf4;
+                border: 1px solid #bbf7d0;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+              "></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="advanced-mega-footer">
+    <div class="footer-trust-badges container">
+      <div class="trust-item">
+        <div class="trust-icon">
+          <i class="fa-solid fa-turkish-lira-sign"></i>
+        </div>
+        <div class="trust-text">
+          <h4>Ekonomik Fiyat</h4>
+          <p>Tüm ürünlerde %3 indirim</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><i class="fa-solid fa-truck-fast"></i></div>
+        <div class="trust-text">
+          <h4>Sağlam Teslimat</h4>
+          <p>Siparişler güvenle adresinize ulaşır.</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><i class="fa-solid fa-headset"></i></div>
+        <div class="trust-text">
+          <h4>7/24 Destek</h4>
+          <p>Her zaman yanınızdayız.</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">
+          <i class="fa-regular fa-circle-check"></i>
+        </div>
+        <div class="trust-text">
+          <h4>Kaliteli Üretim</h4>
+          <p>Ürünler profesyonelce üretilir.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-payment-strip">
+      <div class="container payment-brands">
+        <span><i class="fa-brands fa-cc-visa"></i> VISA</span>
+        <span><i class="fa-brands fa-cc-mastercard"></i> MasterCard</span>
+        <span><i class="fa-solid fa-credit-card"></i> Bonus</span>
+        <span><i class="fa-solid fa-credit-card"></i> Axess</span>
+        <span><i class="fa-solid fa-credit-card"></i> Maximum</span>
+        <span><i class="fa-solid fa-credit-card"></i> World</span>
+      </div>
+    </div>
+
+    <div class="footer-main-content container">
+      <div class="footer-grid-advanced">
+        <div class="footer-col">
+          <a href="index.html" class="logo-svg-container" style="display: block; margin-bottom: 20px">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" height="70px">
+              <defs>
+                <linearGradient id="logoGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#3b82f6" />
+                  <stop offset="100%" stop-color="#8b5cf6" />
+                </linearGradient>
+              </defs>
+              <g transform="translate(15, 15)">
+                <path
+                  d="M 40,15 C 20,15 15,35 15,60 C 15,90 35,95 50,85 L 50,65 C 40,75 30,68 30,60 L 30,40 L 55,40 L 55,20 L 30,20 L 30,0 L 15,10 Z"
+                  fill="#1a365d" />
+                <polygon points="5,20 20,5 25,25" fill="url(#logoGrad2)" />
+                <polygon points="0,35 12,25 15,45" fill="#3b82f6" opacity="0.8" />
+                <polygon points="18,48 28,35 30,55" fill="#8b5cf6" opacity="0.9" />
+              </g>
+              <text x="85" y="45" font-family="'Montserrat', sans-serif" font-size="44" font-weight="800" fill="#1a365d"
+                letter-spacing="4">
+                TANER
+              </text>
+              <text x="88" y="80" font-family="'Montserrat', sans-serif" font-size="32" font-weight="300" fill="#64748b"
+                letter-spacing="10">
+                TABELA
+              </text>
+              <text x="90" y="105" font-family="'Brush Script MT', 'Segoe Script', cursive" font-size="18"
+                font-weight="600" fill="url(#logoGrad2)" font-style="italic">
+                Türkiye'nin Tabela Mağazası
+              </text>
+            </svg>
+          </a>
+
+          <ul class="footer-links">
+            <li>
+              <span class="footer-static-text"><i class="fa-regular fa-circle-dot"></i> Güvenli
+                Alışveriş</span>
+            </li>
+            <li>
+              <span class="footer-static-text"><i class="fa-regular fa-circle-dot"></i> Hakkımızda</span>
+            </li>
+
+            <li>
+              <a href="yardim.html"><i class="fa-regular fa-circle-dot"></i> Bize Ulaşın</a>
+            </li>
+          </ul>
+
+          <div class="footer-socials">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#">
+              <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 512 512" fill="currentColor">
+                <path
+                  d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z" />
+              </svg>
+            </a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Sözleşmeler</h4>
+          <ul class="footer-links">
+            <li>
+              <span class="footer-static-text"><i class="fa-regular fa-circle-dot"></i> Üyelik
+                Sözleşmesi</span>
+            </li>
+            <li>
+              <span class="footer-static-text"><i class="fa-regular fa-circle-dot"></i> Satış
+                Sözleşmesi</span>
+            </li>
+            <li>
+              <span class="footer-static-text"><i class="fa-regular fa-circle-dot"></i> Gizlilik
+                Sözleşmesi</span>
+            </li>
+            <li>
+              <span class="footer-static-text"><i class="fa-regular fa-circle-dot"></i> Kullanım
+                Koşulları</span>
+            </li>
+            <li>
+              <span class="footer-static-text"><i class="fa-regular fa-circle-dot"></i> KVKK</span>
+            </li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Üye</h4>
+          <ul class="footer-links">
+            <li>
+              <a href="#"><i class="fa-regular fa-circle-dot"></i> Hesabım</a>
+            </li>
+            <li>
+              <a href="#"><i class="fa-regular fa-circle-dot"></i> Siparişlerim</a>
+            </li>
+            <li>
+              <a href="#"><i class="fa-regular fa-circle-dot"></i> Adres Bilgilerim</a>
+            </li>
+            <li>
+              <a href="#"><i class="fa-regular fa-circle-dot"></i> Sepetim</a>
+            </li>
+            <li>
+              <a href="#"><i class="fa-regular fa-circle-dot"></i> Favorilerim</a>
+            </li>
+            <li>
+              <a href="#"><i class="fa-regular fa-circle-dot"></i> Blog</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-col-wide">
+          <h4>Bizden Haberler</h4>
+          <form class="footer-newsletter-form">
+            <input type="email" placeholder="E-posta adresinizi yazın.." required />
+            <button type="submit">
+              <i class="fa-regular fa-envelope"></i>
+            </button>
+          </form>
+
+          <div class="footer-contact-cards">
+            <div class="contact-mini-card">
+              <div class="c-icon"><i class="fa-regular fa-envelope"></i></div>
+              <div class="c-info">
+                <h5>Geri Bildirim</h5>
+                <span>tanertabela@gmail.com</span>
+              </div>
+            </div>
+            <div class="contact-mini-card">
+              <div class="c-icon"><i class="fa-solid fa-headset"></i></div>
+              <div class="c-info">
+                <h5>Müşteri Hizmetleri</h5>
+                <span>0322 911 06 32</span>
+              </div>
+            </div>
+            <div class="contact-mini-card full-width">
+              <div class="c-icon">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div class="c-info">
+                <h5>Mağaza Adresi</h5>
+                <span>Gülbahçesi Mahallesi, 13428 Sokak No:17/14A
+                  Seyhan/Adana</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+      <div class="container bottom-bar-content">
+        <p>Copyright © 2026 - Tüm Hakları Saklıdır.</p>
+        <div class="security-badges">
+          <span><i class="fa-solid fa-shield-halved"></i> 256-Bit SSL Güvenli
+            Alışveriş</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+
+  <div id="cartOverlay" class="cart-overlay"></div>
+  <div id="cartPanel" class="cart-panel">
+    <div class="cart-header">
+      <h3><i class="fa-solid fa-cart-shopping"></i> Sepetim (<span id="cartItemCount">0</span>)</h3>
+      <button onclick="closeCart()" class="close-cart-btn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="cart-items-container" id="cartItemsList"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Toplam:</span>
+        <span id="cartTotalPrice">0,00 TL</span>
+      </div>
+      <button class="checkout-btn" onclick="window.location.href='odeme.html'">Siparişi Tamamla</button>
+    </div>
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const kargoForm = document.getElementById("kargoTakipForm");
+      const sonucAlani = document.getElementById("kargoSonucAlani");
+      const btnSorgula = document.getElementById("btnSorgula");
+
+      if (kargoForm) {
+        kargoForm.addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          // 1. Kullanıcının girdiği sipariş numarasını al
+          let orderNo = document.getElementById("orderNo").value.trim();
+          // Müşteri sadece rakam yazarsa veya # koymayı unutursa biz tamamlıyoruz!
+          if (!orderNo.startsWith("#TR-") && !orderNo.startsWith("TR-")) {
+            orderNo = "#TR-" + orderNo;
+          } else if (orderNo.startsWith("TR-")) {
+            orderNo = "#" + orderNo;
+          }
+
+          // Butonu yükleniyor yap
+          btnSorgula.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sorgulanıyor...';
+          btnSorgula.disabled = true;
+          sonucAlani.style.display = "none";
+
+          try {
+            // 2. C# MOTORUNA SORGULAMA GÖNDER (encodeURIComponent ile # karakterini güvenli gönderiyoruz)
+            const response = await fetch(`http://localhost:5285/api/siparisler/takip/${encodeURIComponent(orderNo)}`);
+
+            if (response.ok) {
+              const siparis = await response.json();
+
+              // 3. SQL'den gelen GERÇEK verileri ekrana bas
+              sonucAlani.style.display = "block";
+              sonucAlani.style.border = "1px solid #3b82f6";
+              sonucAlani.style.background = "#eff6ff";
+
+              sonucAlani.innerHTML = `
+                        <div style="display:flex; align-items:center; gap:15px; margin-bottom:15px;">
+                            <img src="${siparis.productImg}" style="width:60px; height:60px; border-radius:8px; object-fit:cover; border:1px solid #ddd;">
+                            <div>
+                                <h4 style="color: #1e3a8a; margin:0;">${siparis.productTitle}</h4>
+                                <small style="color: #64748b;">Sipariş No: ${siparis.orderNo}</small>
+                            </div>
+                        </div>
+                        <div style="padding:10px; background:white; border-radius:8px;">
+                            <p style="margin:5px 0;"><strong>Güncel Durum:</strong> 
+                                <span style="color:#2563eb; font-weight:bold;">${siparis.statusText}</span>
+                            </p>
+                            <p style="margin:5px 0;"><strong>Sipariş Tarihi:</strong> ${siparis.date}</p>
+                            <p style="margin:5px 0;"><strong>Toplam Tutar:</strong> ${siparis.totalPrice}</p>
+                        </div>
+                        <div style="margin-top:15px; font-size:0.85rem; color:#1e40af;">
+                            <i class="fa-solid fa-circle-info"></i> Siparişinizle ilgili detaylı bilgi için destek hattımıza ulaşabilirsiniz.
+                        </div>
+                    `;
+            } else {
+              // Sipariş bulunamadıysa
+              alert("Hata: Girdiğiniz sipariş numarası sistemde kayıtlı değil!");
+            }
+          } catch (error) {
+            console.error("Hata:", error);
+            alert("Sunucuya ulaşılamadı. C# motorunun çalıştığından emin ol!");
+          } finally {
+            btnSorgula.innerHTML = '<span>Sorgula</span> <i class="fa-solid fa-arrow-right"></i>';
+            btnSorgula.disabled = false;
+          }
+        });
+      }
+    });
+  </script>
+
+  <script src="auth.js"></script>
+  <script src="index.mjs"></script>
+</body>
+</body>
+
+</html>

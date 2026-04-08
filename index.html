@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taner Tabela | Modern UI Göz Alıcı Çözümler</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div id="global-top-bar"></div>
+  <header class="main-header">
+    <div class="container header-container">
+      <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <a href="index.html" class="logo-svg-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" height="100%">
+          <defs>
+            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#3b82f6" />
+              <stop offset="100%" stop-color="#8b5cf6" />
+            </linearGradient>
+          </defs>
+          <g transform="translate(15, 15)">
+            <path
+              d="M 40,15 C 20,15 15,35 15,60 C 15,90 35,95 50,85 L 50,65 C 40,75 30,68 30,60 L 30,40 L 55,40 L 55,20 L 30,20 L 30,0 L 15,10 Z"
+              fill="#1a365d" />
+            <polygon points="5,20 20,5 25,25" fill="url(#logoGrad)" />
+            <polygon points="0,35 12,25 15,45" fill="#3b82f6" opacity="0.8" />
+            <polygon points="18,48 28,35 30,55" fill="#8b5cf6" opacity="0.9" />
+          </g>
+          <text x="85" y="45" font-family="'Montserrat', sans-serif" font-size="44" font-weight="800" fill="#1a365d"
+            letter-spacing="4">
+            TANER
+          </text>
+          <text x="88" y="80" font-family="'Montserrat', sans-serif" font-size="32" font-weight="300" fill="#64748b"
+            letter-spacing="10">
+            TABELA
+          </text>
+          <text x="90" y="105" font-family="'Brush Script MT', 'Segoe Script', cursive" font-size="18" font-weight="600"
+            fill="url(#logoGrad)" font-style="italic">
+            Türkiye'nin Tabela Mağazası
+          </text>
+        </svg>
+      </a>
+
+      <div class="search-wrapper" style="position: relative; width: 100%; max-width: 450px;">
+        <form id="globalSearchForm" class="search-box-modern">
+          <input type="text" id="globalSearchInput" name="q" placeholder="Tabela, neon, eczane ara..."
+            autocomplete="off" required>
+          <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </form>
+
+        <div id="liveSearchResults" class="live-search-dropdown"></div>
+      </div>
+
+      <nav class="quick-links-modern">
+        <a href="index.html"><i class="fa-solid fa-house"></i> Anasayfa</a>
+        <a href="kargo.html"><i class="fa-solid fa-truck-fast"></i> Kargom Nerede?</a>
+        <a href="yardim.html"><i class="fa-solid fa-circle-question"></i> Yardım</a>
+        <a href="siparislerim.html"><i class="fa-solid fa-box"></i> Siparişlerim</a>
+      </nav>
+
+      <div class="header-actions">
+
+        <a href="giris.html" class="action-btn-modern" id="profilIkonu" title="Giriş Yap"
+          style="display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: inherit;">
+          <i class="fa-regular fa-user"></i>
+        </a>
+
+        <a href="#" class="nav-cart-btn" onclick="openCart(); return false;">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span id="navCartCount" class="cart-badge">0</span>
+        </a>
+
+      </div>
+
+      <nav class="mobile-dropdown" id="mobileDropdown">
+        <a href="index.html"><i class="fa-solid fa-house"></i> Anasayfa</a>
+        <a href="kargo.html"><i class="fa-solid fa-truck-fast"></i> Kargom Nerede?</a>
+        <a href="yardim.html"><i class="fa-solid fa-circle-question"></i> Yardım</a>
+        <a href="siparislerim.html"><i class="fa-solid fa-box"></i> Siparişlerim</a>
+      </nav>
+  </header>
+
+
+  <main class="main-content">
+    <section class="hero-slider-modern container">
+      <div class="slider-wrapper">
+        <div class="slides" id="imageSlider">
+          <div class="slide">
+            <img src="Photos/eczane1.jpg" alt="Gerçek Eczane Tabela Uygulaması 1" />
+          </div>
+
+          <div class="slide">
+            <img src="Photos/Eczane2.webp" alt="Gerçek Eczane Tabela Uygulaması 2" />
+          </div>
+        </div>
+
+        <button class="slider-nav prev" id="prevSlide">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button class="slider-nav next" id="nextSlide">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <div class="slider-dots">
+          <span class="dot active" data-index="0"></span>
+          <span class="dot" data-index="1"></span>
+        </div>
+      </div>
+    </section>
+    ...
+
+    <section class="categories-section container">
+      <div class="dark-header">
+        <h3>Kategorileri Keşfet</h3>
+        <div class="slider-arrows" style="display: flex; gap: 10px">
+          <button id="prevCategory" class="dark-nav-btn">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <button id="nextCategory" class="dark-nav-btn">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="category-slider-container">
+        <div class="category-slider-track" id="categoryTrack">
+          <a href="#" class="category-card-modern color-1" data-category="eczane">
+            <i class="fa-solid fa-prescription-bottle-medical"></i>
+            <h4>Eczane</h4>
+          </a>
+          <a href="#" class="category-card-modern color-2" data-category="neon">
+            <i class="fa-solid fa-lightbulb"></i>
+            <h4>Neon Led</h4>
+          </a>
+
+          <a href="#" class="category-card-modern color-4" data-category="dis">
+            <i class="fa-solid fa-tooth"></i>
+            <h4>Diş Hekimi</h4>
+          </a>
+
+        </div>
+      </div>
+
+      <div id="expandedCategoryArea" class="expanded-category-area">
+        <div class="expanded-header">
+          <h3 id="expandedTitle">Kategori Ürünleri</h3>
+          <button id="closeExpandedBtn" class="close-expanded">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="expanded-grid" id="expandedGrid"></div>
+      </div>
+    </section>
+
+    <section class="products-colorful container">
+      <div class="dark-header">
+        <h3>Çok Satanlar</h3>
+        <div class="slider-arrows">
+          <button id="prevProduct" class="dark-nav-btn"><i class="fa-solid fa-chevron-left"></i></button>
+          <button id="nextProduct" class="dark-nav-btn"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+
+      <div class="product-slider-container">
+        <div class="product-slider-track" id="productTrack">
+
+        </div>
+      </div>
+    </section>
+
+    <section class="video-gallery-section container">
+      <div class="dark-header">
+        <h3>Ürün Videoları</h3>
+        <div class="slider-arrows" style="display: flex; gap: 10px">
+          <button id="prevVideo" class="dark-nav-btn">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <button id="nextVideo" class="dark-nav-btn">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="video-slider-container">
+        <div class="video-slider-track" id="videoTrack">
+          <div class="video-card">
+            <div class="video-wrapper">
+              <video src="https://www.w3schools.com/html/mov_bbb.mp4" muted loop playsinline onmouseover="this.play()"
+                onmouseout="this.pause()"></video>
+              <div class="play-icon-overlay">
+                <i class="fa-solid fa-play"></i>
+              </div>
+            </div>
+            <h4 class="video-title">
+              Eczane E Tabela 60x60cm Uzaktan Kumandalı
+            </h4>
+          </div>
+
+          <div class="video-card">
+            <div class="video-wrapper">
+              <video src="https://www.w3schools.com/html/mov_bbb.mp4" muted loop playsinline onmouseover="this.play()"
+                onmouseout="this.pause()"></video>
+              <div class="play-icon-overlay">
+                <i class="fa-solid fa-play"></i>
+              </div>
+            </div>
+            <h4 class="video-title">Eczane Tabelası Özel Üretim</h4>
+          </div>
+
+          <div class="video-card">
+            <div class="video-wrapper">
+              <video src="https://www.w3schools.com/html/mov_bbb.mp4" muted loop playsinline onmouseover="this.play()"
+                onmouseout="this.pause()"></video>
+              <div class="play-icon-overlay">
+                <i class="fa-solid fa-play"></i>
+              </div>
+            </div>
+            <h4 class="video-title">Diş Hekimi Tabelası 70x50</h4>
+          </div>
+
+          <div class="video-card">
+            <div class="video-wrapper">
+              <video src="https://www.w3schools.com/html/mov_bbb.mp4" muted loop playsinline onmouseover="this.play()"
+                onmouseout="this.pause()"></video>
+              <div class="play-icon-overlay">
+                <i class="fa-solid fa-play"></i>
+              </div>
+            </div>
+            <h4 class="video-title">Kişiye Özel Neon Led Tabela</h4>
+          </div>
+
+          <div class="video-card">
+            <div class="video-wrapper">
+              <video src="https://www.w3schools.com/html/mov_bbb.mp4" muted loop playsinline onmouseover="this.play()"
+                onmouseout="this.pause()"></video>
+              <div class="play-icon-overlay">
+                <i class="fa-solid fa-play"></i>
+              </div>
+            </div>
+            <h4 class="video-title">Eczane Yazılı Led Tabela 20x100cm</h4>
+          </div>
+
+          <div class="video-card">
+            <div class="video-wrapper">
+              <video src="https://www.w3schools.com/html/mov_bbb.mp4" muted loop playsinline onmouseover="this.play()"
+                onmouseout="this.pause()"></video>
+              <div class="play-icon-overlay">
+                <i class="fa-solid fa-play"></i>
+              </div>
+            </div>
+            <h4 class="video-title">Mavi Dişçi Tabelası 40x30</h4>
+          </div>
+
+          <div class="video-card">
+            <div class="video-wrapper">
+              <video src="https://www.w3schools.com/html/mov_bbb.mp4" muted loop playsinline onmouseover="this.play()"
+                onmouseout="this.pause()"></video>
+              <div class="play-icon-overlay">
+                <i class="fa-solid fa-play"></i>
+              </div>
+            </div>
+            <h4 class="video-title">Animasyonlu Kayan Yazı Tabela</h4>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="advanced-mega-footer">
+    <div class="footer-trust-badges container">
+      <div class="trust-item">
+        <div class="trust-icon">
+          <i class="fa-solid fa-turkish-lira-sign"></i>
+        </div>
+        <div class="trust-text">
+          <h4>Ekonomik Fiyat</h4>
+          <p>Tüm ürünlerde %3 indirim</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><i class="fa-solid fa-truck-fast"></i></div>
+        <div class="trust-text">
+          <h4>Sağlam Teslimat</h4>
+          <p>Siparişler güvenle adresinize ulaşır.</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><i class="fa-solid fa-headset"></i></div>
+        <div class="trust-text">
+          <h4>7/24 Destek</h4>
+          <p>Her zaman yanınızdayız.</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">
+          <i class="fa-regular fa-circle-check"></i>
+        </div>
+        <div class="trust-text">
+          <h4>Kaliteli Üretim</h4>
+          <p>Ürünler profesyonelce üretilir.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-payment-strip">
+      <div class="container payment-brands">
+        <span><i class="fa-brands fa-cc-visa"></i> VISA</span>
+        <span><i class="fa-brands fa-cc-mastercard"></i> MasterCard</span>
+        <span><i class="fa-solid fa-credit-card"></i> Bonus</span>
+        <span><i class="fa-solid fa-credit-card"></i> Axess</span>
+        <span><i class="fa-solid fa-credit-card"></i> Maximum</span>
+        <span><i class="fa-solid fa-credit-card"></i> World</span>
+      </div>
+    </div>
+
+    <div class="footer-main-content container">
+      <div class="footer-grid-advanced">
+        <div class="footer-col">
+          <a href="#" class="logo-svg-container" style="display: block; margin-bottom: 20px">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" height="70px">
+              <defs>
+                <linearGradient id="logoGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#3b82f6" />
+                  <stop offset="100%" stop-color="#8b5cf6" />
+                </linearGradient>
+              </defs>
+              <g transform="translate(15, 15)">
+                <path
+                  d="M 40,15 C 20,15 15,35 15,60 C 15,90 35,95 50,85 L 50,65 C 40,75 30,68 30,60 L 30,40 L 55,40 L 55,20 L 30,20 L 30,0 L 15,10 Z"
+                  fill="#1a365d" />
+                <polygon points="5,20 20,5 25,25" fill="url(#logoGrad2)" />
+                <polygon points="0,35 12,25 15,45" fill="#3b82f6" opacity="0.8" />
+                <polygon points="18,48 28,35 30,55" fill="#8b5cf6" opacity="0.9" />
+              </g>
+              <text x="85" y="45" font-family="'Montserrat', sans-serif" font-size="44" font-weight="800" fill="#1a365d"
+                letter-spacing="4">
+                TANER
+              </text>
+              <text x="88" y="80" font-family="'Montserrat', sans-serif" font-size="32" font-weight="300" fill="#64748b"
+                letter-spacing="10">
+                TABELA
+              </text>
+              <text x="90" y="105" font-family="'Brush Script MT', 'Segoe Script', cursive" font-size="18"
+                font-weight="600" fill="url(#logoGrad2)" font-style="italic">
+                Türkiye'nin Tabela Mağazası
+              </text>
+            </svg>
+          </a>
+          <ul class="footer-links">
+            <li>
+              <span class="footer-static-text"><i class="fa-regular fa-circle-dot"></i> Güvenli
+                Alışveriş</span>
+            </li>
+            <li>
+              <span class="footer-static-text"><i class="fa-regular fa-circle-dot"></i> Hakkımızda</span>
+            </li>
+
+            <li>
+              <a href="yardim.html"><i class="fa-regular fa-circle-dot"></i> Bize Ulaşın</a>
+            </li>
+          </ul>
+
+          <div class="footer-socials">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#">
+              <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 512 512" fill="currentColor">
+                <path
+                  d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z" />
+              </svg>
+            </a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Sözleşmeler</h4>
+          <ul class="footer-links">
+            <li>
+              <span class="footer-static-text"><i class="fa-regular fa-circle-dot"></i> Üyelik
+                Sözleşmesi</span>
+            </li>
+            <li>
+              <span class="footer-static-text"><i class="fa-regular fa-circle-dot"></i> Satış
+                Sözleşmesi</span>
+            </li>
+            <li>
+              <span class="footer-static-text"><i class="fa-regular fa-circle-dot"></i> Gizlilik
+                Sözleşmesi</span>
+            </li>
+            <li>
+              <span class="footer-static-text"><i class="fa-regular fa-circle-dot"></i> Kullanım
+                Koşulları</span>
+            </li>
+            <li>
+              <span class="footer-static-text"><i class="fa-regular fa-circle-dot"></i> KVKK</span>
+            </li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Üye</h4>
+         <ul class="footer-links">
+            <li>
+              <a href="siparislerim.html?tab=kullanici"><i class="fa-regular fa-circle-dot"></i> Hesabım</a>
+            </li>
+            <li>
+              <a href="siparislerim.html?tab=siparisler"><i class="fa-regular fa-circle-dot"></i> Siparişlerim</a>
+            </li>
+            <li>
+              <a href="siparislerim.html?tab=adres"><i class="fa-regular fa-circle-dot"></i> Adres Bilgilerim</a>
+            </li>
+            <li>
+              <a href="sepet.html"><i class="fa-regular fa-circle-dot"></i> Sepetim</a>
+            </li>
+            <li>
+              <a href="siparislerim.html?tab=favoriler"><i class="fa-regular fa-circle-dot"></i> Favorilerim</a>
+            </li>
+            <li>
+              <a href="blog.html"><i class="fa-regular fa-circle-dot"></i> Blog</a>
+            </li>
+          </ul>
+        </div>
+
+
+        <div class="footer-col footer-col-wide">
+          <h4>Bizden Haberler</h4>
+
+          <form class="footer-newsletter-form">
+            <input type="email" placeholder="E-posta adresinizi yazın.." required />
+            <button type="submit">
+              <i class="fa-regular fa-envelope"></i>
+            </button>
+          </form>
+
+          <div class="footer-contact-cards">
+            <div class="contact-mini-card">
+              <div class="c-icon"><i class="fa-regular fa-envelope"></i></div>
+              <div class="c-info">
+                <h5>Geri Bildirim</h5>
+                <span>tanertabela@gmail.com</span>
+              </div>
+            </div>
+            <div class="contact-mini-card">
+              <div class="c-icon"><i class="fa-solid fa-headset"></i></div>
+              <div class="c-info">
+                <h5>Müşteri Hizmetleri</h5>
+                <span>0322 911 06 32</span>
+              </div>
+            </div>
+            <div class="contact-mini-card full-width">
+              <div class="c-icon">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div class="c-info">
+                <h5>Mağaza Adresi</h5>
+                <span>Gülbahçesi Mahallesi, 13428 Sokak No:17/14A
+                  Seyhan/Adana</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+      <div class="container bottom-bar-content">
+        <p>Copyright © 2026 - Tüm Hakları Saklıdır.</p>
+        <div class="security-badges">
+          <span><i class="fa-solid fa-shield-halved"></i> 256-Bit SSL Güvenli
+            Alışveriş</span>
+        </div>*
+      </div>
+    </div>
+  </footer>
+  <div class="contact-fixed-panel">
+    <a href="https://wa.me/..." target="_blank" class="contact-item whatsapp-item">
+      <i class="fab fa-whatsapp"></i>
+    </a>
+    <a href="tel:+905551234567" class="contact-item phone-item">
+      <i class="fas fa-phone"></i>
+    </a>
+    <a href="mailto:info@tanertabela.com.tr" class="contact-item email-item">
+      <i class="fas fa-envelope"></i>
+    </a>
+  </div>
+
+
+
+
+  <div id="cartOverlay" class="cart-overlay"></div>
+  <div id="cartPanel" class="cart-panel">
+    <div class="cart-header">
+      <h3><i class="fa-solid fa-cart-shopping"></i> Sepetim (<span id="cartItemCount">0</span>)</h3>
+      <button onclick="closeCart()" class="close-cart-btn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="cart-items-container" id="cartItemsList"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Toplam:</span>
+        <span id="cartTotalPrice" style="color: #3b82f6; font-weight: bold;">0,00 TL</span>
+      </div>
+      <button class="checkout-btn" onclick="window.location.href='odeme.html'">Siparişi Tamamla</button>
+    </div>
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const productTrack = document.getElementById('productTrack');
+      if (!productTrack) return;
+
+      try {
+        // 1. DİREKT C# (SQL) MOTORUNUN KAPISINI ÇAL!
+        const response = await fetch('http://localhost:5285/api/urunler');
+        if (!response.ok) throw new Error("Veritabanına ulaşılamadı!");
+
+        const sqlUrunler = await response.json();
+
+        // 2. Vitrini temizle (Eski kalıntıları sil)
+        productTrack.innerHTML = '';
+
+
+        // 3. KENDİ ELLERİNLE SEÇTİĞİN VIP VİTRİN LİSTESİ
+        // Admin panelindeki ürün listesine bak, vitrinde görünmesini istediğin 
+        // ürünlerin ID numaralarını (1, 2, 5 vb.) aralarına virgül koyarak buraya yaz:
+        const patronunSectigiIdler = [1, 2, 3];
+
+        // SQL'den gelen tüm ürünler içinde sadece patronun seçtiği ID'leri filtrele
+        const vitrinUrunleri = sqlUrunler.filter(urun => patronunSectigiIdler.includes(urun.id));
+
+        // 4. SQL'den gelen ürünleri HTML kartlarına dönüştür ve ekrana bas
+        vitrinUrunleri.forEach(urun => {
+          // Fiyatı "6.500,00 TL" formatına çeviriyoruz
+          const formatliFiyat = urun.fiyat.toLocaleString('tr-TR', { minimumFractionDigits: 2 }) + " TL";
+          // Resim yoksa yedek resim göster
+          const gorsel = urun.resimUrl || "https://via.placeholder.com/300x200/e2e8f0/64748b?text=Gorsel+Yok";
+
+          // ==========================================
+          // SİHİRLİ DOKUNUŞ: FAVORİ KONTROLÜ
+          // ==========================================
+          let favoriler = JSON.parse(localStorage.getItem('favoriler')) || [];
+          // Bu ürün daha önce favorilere eklenmiş mi bakıyoruz
+          const isFavori = favoriler.some(item => item.id == urun.id);
+          const ikonClass = isFavori ? "fa-solid fa-heart" : "fa-regular fa-heart";
+          const butonClass = isFavori ? "fav-btn active" : "fav-btn";
+
+          const cardHTML = `
+          <div class="product-card-modern" style="position: relative;">
+            
+            <button class="${butonClass}" onclick="toggleFavori(event, '${urun.id}', '${urun.ad}', '${urun.fiyat}', '${gorsel}')">
+                <i class="${ikonClass}"></i>
+            </button>
+
+            <div class="product-img-modern" style="padding: 0; overflow: hidden; display: flex; justify-content: center; align-items: center;">
+              <a href="urun.html?id=${urun.id}" style="display: block; width: 100%; height: 100%;">
+                  <img src="${gorsel}" alt="${urun.ad}" style="width: 100%; height: 200px; object-fit: cover; border-radius: 8px;">
+              </a>
+            </div>
+            <div class="product-info-modern">
+              <a href="urun.html?id=${urun.id}" style="text-decoration: none; color: inherit;">
+                  <h4>${urun.ad}</h4>
+              </a>
+              <div class="product-meta-modern">
+                <span class="price-glow">${formatliFiyat}</span>
+                <button class="btn-icon-cart" onclick="window.location.href='urun.html?id=${urun.id}'">
+                  <i class="fa-solid fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+          productTrack.innerHTML += cardHTML;
+        });
+
+      } catch (err) {
+        console.error("Vitrini yüklerken hata oluştu:", err);
+      }
+    });
+
+
+  </script>
+
+
+  <script src="auth.js"></script>
+  <script src="index.mjs"></script>
+
+
+
+</body>
+
+</html>

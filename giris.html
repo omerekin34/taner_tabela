@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş Yap / Kayıt Ol - Taner Tabela</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8fafc;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #0f172a;
+        }
+
+        .auth-container {
+            background: white;
+            width: 100%;
+            max-width: 800px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            display: flex;
+        }
+
+        /* Sol Taraf - Karşılama Ekranı */
+        .auth-welcome {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 50px 40px;
+            width: 40%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .auth-welcome h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .auth-welcome p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .auth-welcome img {
+            width: 150px;
+            margin-bottom: 20px;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        .btn-ghost:hover {
+            background: white;
+            color: #1e3a8a;
+        }
+
+        /* Sağ Taraf - Formlar */
+        .auth-forms {
+            padding: 50px 40px;
+            width: 60%;
+            position: relative;
+        }
+
+        .form-section {
+            display: none;
+            transition: 0.3s;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        .auth-forms h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            color: #1e293b;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: inherit;
+            outline: none;
+            transition: 0.3s;
+            box-sizing: border-box;
+        }
+
+        .form-control:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .btn-submit {
+            background: #0f172a;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-submit:hover {
+            background: #3b82f6;
+            transform: translateY(-2px);
+        }
+
+        /* Mobil Uyum */
+        @media (max-width: 768px) {
+            .auth-container {
+                flex-direction: column;
+                margin: 20px;
+            }
+
+            .auth-welcome,
+            .auth-forms {
+                width: 100%;
+                padding: 30px 20px;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="auth-container">
+        <div class="auth-welcome">
+            <h2>Taner Tabela'ya<br>Hoş Geldiniz</h2>
+            <p>Modern tasarımlar, kaliteli işçilik ve güvenli alışveriş için hemen aramıza katılın.</p>
+            <div id="toggleToRegister" style="width: 100%;">
+                <p style="margin-bottom: 10px; font-size: 0.85rem;">Hesabınız yok mu?</p>
+                <button class="btn-ghost" onclick="switchForm('register')">Kayıt Ol</button>
+            </div>
+            <div id="toggleToLogin" style="display: none; width: 100%;">
+                <p style="margin-bottom: 10px; font-size: 0.85rem;">Zaten üye misiniz?</p>
+                <button class="btn-ghost" onclick="switchForm('login')">Giriş Yap</button>
+            </div>
+            <a href="index.html"
+                style="color: white; text-decoration: none; margin-top: 30px; font-size: 0.85rem; opacity: 0.8;"><i
+                    class="fa-solid fa-arrow-left"></i> Ana Sayfaya Dön</a>
+        </div>
+
+        <div class="auth-forms">
+
+            <div id="loginSection" class="form-section active">
+                <h3><i class="fa-solid fa-right-to-bracket"></i> Giriş Yap</h3>
+                <form id="girisForm">
+                    <div class="form-group">
+                        <label>E-Posta Adresiniz</label>
+                        <input type="email" id="gEmail" class="form-control" placeholder="ornek@mail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Şifreniz</label>
+                        <input type="password" id="gSifre" class="form-control" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn-submit" id="btnGiris">Giriş Yap <i
+                            class="fa-solid fa-arrow-right"></i></button>
+                </form>
+            </div>
+
+            <div id="registerSection" class="form-section">
+                <h3><i class="fa-solid fa-user-plus"></i> Yeni Hesap Oluştur</h3>
+                <form id="kayitForm">
+                    <div class="form-group">
+                        <label>Adınız ve Soyadınız</label>
+                        <input type="text" id="kAdSoyad" class="form-control" placeholder="Örn: Ahmet Yılmaz" required>
+                    </div>
+                    <div class="form-group">
+                        <label>E-Posta Adresiniz</label>
+                        <input type="email" id="kEmail" class="form-control" placeholder="ornek@mail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Şifre Belirleyin</label>
+                        <input type="password" id="kSifre" class="form-control" placeholder="En az 6 karakter" required
+                            minlength="6">
+                    </div>
+                    <button type="submit" class="btn-submit" id="btnKayit"><i class="fa-solid fa-check"></i> Üyeliğimi
+                        Tamamla</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5285/api';
+
+        // Formlar arası geçiş efekti
+        function switchForm(formType) {
+            if (formType === 'register') {
+                document.getElementById('loginSection').classList.remove('active');
+                document.getElementById('registerSection').classList.add('active');
+                document.getElementById('toggleToRegister').style.display = 'none';
+                document.getElementById('toggleToLogin').style.display = 'block';
+            } else {
+                document.getElementById('registerSection').classList.remove('active');
+                document.getElementById('loginSection').classList.add('active');
+                document.getElementById('toggleToLogin').style.display = 'none';
+                document.getElementById('toggleToRegister').style.display = 'block';
+            }
+        }
+
+        // ==========================================
+        // 1. GERÇEK SQL KAYIT MOTORU (REGISTER)
+        // ==========================================
+        document.getElementById('kayitForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const btn = document.getElementById('btnKayit');
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Kayıt Yapılıyor...';
+            btn.disabled = true;
+
+            const yeniKullanici = {
+                adSoyad: document.getElementById('kAdSoyad').value,
+                email: document.getElementById('kEmail').value,
+                sifre: document.getElementById('kSifre').value
+            };
+
+            try {
+                const response = await fetch(`${API_URL}/kayit`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(yeniKullanici)
+                });
+
+                if (response.ok) {
+                    alert("Harika! Hesabınız başarıyla oluşturuldu. Şimdi giriş yapabilirsiniz.");
+                    document.getElementById('kayitForm').reset();
+                    switchForm('login'); // Başarılıysa otomatik giriş ekranına at
+                } else {
+                    const hataMesaji = await response.text();
+                    alert("Kayıt Başarısız: " + hataMesaji); // "Bu e-posta kullanılıyor" hatası buraya düşer
+                }
+            } catch (error) {
+                alert("Sunucuya ulaşılamıyor. Lütfen daha sonra tekrar deneyin.");
+            } finally {
+                btn.innerHTML = '<i class="fa-solid fa-check"></i> Üyeliğimi Tamamla';
+                btn.disabled = false;
+            }
+        });
+
+        // ==========================================
+        // 2. GERÇEK SQL GİRİŞ MOTORU (LOGIN)
+        // ==========================================
+        document.getElementById('girisForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const btn = document.getElementById('btnGiris');
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Kontrol Ediliyor...';
+            btn.disabled = true;
+
+            const girisBilgisi = {
+                email: document.getElementById('gEmail').value,
+                sifre: document.getElementById('gSifre').value,
+                adSoyad: "Bilinmiyor" // C# modeli hata vermesin diye boş gönderiyoruz
+            };
+
+            try {
+                const response = await fetch(`${API_URL}/giris`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(girisBilgisi)
+                });
+
+                if (response.ok) {
+                    const kullanici = await response.json();
+
+                    // 1. ADIM: Yeni sistem verisini kaydet
+                    localStorage.setItem('aktifKullanici', JSON.stringify({
+                        id: kullanici.id,
+                        adSoyad: kullanici.adSoyad,
+                        email: kullanici.email
+                    }));
+
+                    // 2. ADIM: Eski sistemle çalışan sayfalar için bu anahtarı da ekle (KÖPRÜ)
+                    localStorage.setItem('isLoggedIn', 'true');
+
+                    alert(`Hoş geldin, ${kullanici.adSoyad}! Ana sayfaya yönlendiriliyorsun.`);
+
+                    // 3. ADIM: Ana sayfaya git
+                    window.location.href = "index.html";
+                } else {
+                    alert("Hata: E-Posta adresiniz veya şifreniz yanlış!");
+                }
+            } catch (error) {
+                alert("Sunucuya ulaşılamıyor. C# motorunun çalıştığından emin olun.");
+            } finally {
+                btn.innerHTML = 'Giriş Yap <i class="fa-solid fa-arrow-right"></i>';
+                btn.disabled = false;
+            }
+        });
+    </script>
+    <script src="auth.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yardım ve İletişim - Taner Tabela</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script type="text/javascript">
+    (function () {
+      emailjs.init("C8vi6R6QL_COrhrJI"); // Buraya kendi key'ini yazacaksın
+    })();
+  </script>
+</head>
+
+<body ontouchstart="">
+  <div id="global-top-bar"></div>
+
+  <header class="main-header">
+    <div class="container header-container">
+      <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <a href="index.html" class="logo-svg-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" height="100%">
+          <defs>
+            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#3b82f6" />
+              <stop offset="100%" stop-color="#8b5cf6" />
+            </linearGradient>
+          </defs>
+          <g transform="translate(15, 15)">
+            <path
+              d="M 40,15 C 20,15 15,35 15,60 C 15,90 35,95 50,85 L 50,65 C 40,75 30,68 30,60 L 30,40 L 55,40 L 55,20 L 30,20 L 30,0 L 15,10 Z"
+              fill="#1a365d" />
+            <polygon points="5,20 20,5 25,25" fill="url(#logoGrad)" />
+            <polygon points="0,35 12,25 15,45" fill="#3b82f6" opacity="0.8" />
+            <polygon points="18,48 28,35 30,55" fill="#8b5cf6" opacity="0.9" />
+          </g>
+          <text x="85" y="45" font-family="'Montserrat', sans-serif" font-size="44" font-weight="800" fill="#1a365d"
+            letter-spacing="4">
+            TANER
+          </text>
+          <text x="88" y="80" font-family="'Montserrat', sans-serif" font-size="32" font-weight="300" fill="#64748b"
+            letter-spacing="10">
+            TABELA
+          </text>
+          <text x="90" y="105" font-family="'Brush Script MT', 'Segoe Script', cursive" font-size="18" font-weight="600"
+            fill="url(#logoGrad)" font-style="italic">
+            Türkiye'nin Tabela Mağazası
+          </text>
+        </svg>
+      </a>
+
+      <div class="search-wrapper" style="position: relative; width: 100%; max-width: 450px">
+        <form id="globalSearchForm" class="search-box-modern">
+          <input type="text" id="globalSearchInput" name="q" placeholder="Tabela, neon, eczane ara..."
+            autocomplete="off" required />
+          <button type="submit">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </form>
+
+        <div id="liveSearchResults" class="live-search-dropdown"></div>
+      </div>
+
+      <nav class="quick-links-modern">
+        <a href="index.html"><i class="fa-solid fa-house"></i> Anasayfa</a>
+        <a href="kargo.html"><i class="fa-solid fa-truck-fast"></i> Kargom Nerede?</a>
+        <a href="yardim.html" class="active"><i class="fa-solid fa-circle-question"></i> Yardım</a>
+        <a href="siparislerim.html"><i class="fa-solid fa-box"></i> Siparişlerim</a>
+      </nav>
+
+      <a href="giris.html" class="action-btn-modern" id="profilIkonu" title="Giriş Yap"
+        style="display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: inherit;">
+        <i class="fa-regular fa-user"></i>
+      </a>
+
+      <a href="#" class="nav-cart-btn" onclick="openCart(); return false;">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span id="navCartCount" class="cart-badge">0</span>
+      </a>
+    </div>
+    </div>
+
+    <nav class="mobile-dropdown" id="mobileDropdown">
+      <a href="index.html"><i class="fa-solid fa-house"></i> Anasayfa</a>
+      <a href="kargo.html"><i class="fa-solid fa-truck-fast"></i> Kargom Nerede?</a>
+      <a href="yardim.html" class="active"><i class="fa-solid fa-circle-question"></i> Yardım</a>
+      <a href="siparislerim.html"><i class="fa-solid fa-box"></i> Siparişlerim</a>
+    </nav>
+  </header>
+
+
+  <main class="help-contact-page container">
+    <div class="contact-info-grid">
+      <div class="contact-box">
+        <div class="box-icon bg-blue">
+          <i class="fa-solid fa-location-dot"></i>
+        </div>
+        <h4>Adres</h4>
+        <p>Gülbahçesi Mah. 13428 Sk.<br />Seyhan / Adana</p>
+      </div>
+      <div class="contact-box">
+        <div class="box-icon bg-orange">
+          <i class="fa-regular fa-envelope"></i>
+        </div>
+        <h4>E-Posta</h4>
+        <p>tanertabela@gmail.com<br />destek@tanertabela.com</p>
+      </div>
+      <div class="contact-box">
+        <div class="box-icon bg-green">
+          <i class="fa-solid fa-phone-volume"></i>
+        </div>
+        <h4>Telefon</h4>
+        <p>0322 911 06 32<br />0532 XXX XX XX</p>
+      </div>
+      <div class="contact-box">
+        <div class="box-icon bg-purple">
+          <i class="fa-solid fa-hourglass-half"></i>
+        </div>
+        <h4>Mesai Saatleri</h4>
+        <p>Pazartesi - Cumartesi<br />08:00 - 19:00</p>
+      </div>
+    </div>
+
+    <div class="contact-form-section">
+      <div class="form-header">
+        <h2>İletişim Formu</h2>
+        <div class="form-divider"></div>
+        <p>
+          Lütfen aşağıdaki formu eksiksiz olarak doldurunuz. Ekibimiz en kısa
+          sürede dönüş yapacaktır.
+        </p>
+      </div>
+
+      <form id="iletisimFormu" class="premium-contact-form">
+        <div class="form-grid-2col">
+          <div class="input-group-pro">
+            <label for="contactName">Ad Soyad <span>*</span></label>
+            <input type="text" id="contactName" name="fullName" placeholder="Adınız ve Soyadınız" required />
+          </div>
+
+          <div class="input-group-pro">
+            <label for="contactEmail">E-Posta <span>*</span></label>
+            <input type="email" id="contactEmail" name="email" placeholder="E-posta adresiniz" required />
+          </div>
+
+          <div class="input-group-pro">
+            <label for="contactPhone">Telefon <span>*</span></label>
+            <input type="tel" id="contactPhone" name="phone" placeholder="0 (5XX) XXX XX XX" required />
+          </div>
+
+          <div class="input-group-pro">
+            <label for="contactSubject">Konu</label>
+            <select id="contactSubject" name="subject">
+              <option value="Siparis">Siparişim Hakkında</option>
+              <option value="Teklif">Fiyat Teklifi İstiyorum</option>
+              <option value="Sikayet">Öneri / Şikayet</option>
+              <option value="Diger">Diğer</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="input-group-pro full-width">
+          <label for="contactMessage">Mesajınız <span>*</span></label>
+          <textarea id="contactMessage" name="message" rows="5" placeholder="Lütfen mesajınızı buraya yazın..."
+            required></textarea>
+        </div>
+
+        <button type="submit" id="btnMesajGonder" class="btn-black-submit">
+          GÖNDER
+          <i class="fa-solid fa-paper-plane" style="margin-left: 8px"></i>
+        </button>
+      </form>
+
+      <div id="iletisimSonucAlani" style="
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+          "></div>
+    </div>
+  </main>
+
+  <footer class="advanced-mega-footer">
+    <div class="footer-trust-badges container">
+      <div class="trust-item">
+        <div class="trust-icon">
+          <i class="fa-solid fa-turkish-lira-sign"></i>
+        </div>
+        <div class="trust-text">
+          <h4>Ekonomik Fiyat</h4>
+          <p>Tüm ürünlerde %3 indirim</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><i class="fa-solid fa-truck-fast"></i></div>
+        <div class="trust-text">
+          <h4>Sağlam Teslimat</h4>
+          <p>Siparişler güvenle adresinize ulaşır.</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><i class="fa-solid fa-headset"></i></div>
+        <div class="trust-text">
+          <h4>7/24 Destek</h4>
+          <p>Her zaman yanınızdayız.</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">
+          <i class="fa-regular fa-circle-check"></i>
+        </div>
+        <div class="trust-text">
+          <h4>Kaliteli Üretim</h4>
+          <p>Ürünler profesyonelce üretilir.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-payment-strip">
+      <div class="container payment-brands">
+        <span><i class="fa-brands fa-cc-visa"></i> VISA</span>
+        <span><i class="fa-brands fa-cc-mastercard"></i> MasterCard</span>
+        <span><i class="fa-solid fa-credit-card"></i> Bonus</span>
+        <span><i class="fa-solid fa-credit-card"></i> Axess</span>
+        <span><i class="fa-solid fa-credit-card"></i> Maximum</span>
+        <span><i class="fa-solid fa-credit-card"></i> World</span>
+      </div>
+    </div>
+
+    <div class="footer-main-content container">
+      <div class="footer-grid-advanced">
+        <div class="footer-col">
+          <a href="index.html" class="logo-svg-container" style="display: block; margin-bottom: 20px">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" height="70px">
+              <defs>
+                <linearGradient id="logoGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#3b82f6" />
+                  <stop offset="100%" stop-color="#8b5cf6" />
+                </linearGradient>
+              </defs>
+              <g transform="translate(15, 15)">
+                <path
+                  d="M 40,15 C 20,15 15,35 15,60 C 15,90 35,95 50,85 L 50,65 C 40,75 30,68 30,60 L 30,40 L 55,40 L 55,20 L 30,20 L 30,0 L 15,10 Z"
+                  fill="#1a365d" />
+                <polygon points="5,20 20,5 25,25" fill="url(#logoGrad2)" />
+                <polygon points="0,35 12,25 15,45" fill="#3b82f6" opacity="0.8" />
+                <polygon points="18,48 28,35 30,55" fill="#8b5cf6" opacity="0.9" />
+              </g>
+              <text x="85" y="45" font-family="'Montserrat', sans-serif" font-size="44" font-weight="800" fill="#1a365d"
+                letter-spacing="4">
+                TANER
+              </text>
+              <text x="88" y="80" font-family="'Montserrat', sans-serif" font-size="32" font-weight="300" fill="#64748b"
+                letter-spacing="10">
+                TABELA
+              </text>
+              <text x="90" y="105" font-family="'Brush Script MT', 'Segoe Script', cursive" font-size="18"
+                font-weight="600" fill="url(#logoGrad2)" font-style="italic">
+                Türkiye'nin Tabela Mağazası
+              </text>
+            </svg>
+          </a>
+          <ul class="footer-links">
+            <li>
+              <span class="footer-static-text"><i class="fa-regular fa-circle-dot"></i> Güvenli
+                Alışveriş</span>
+            </li>
+            <li>
+              <span class="footer-static-text"><i class="fa-regular fa-circle-dot"></i> Hakkımızda</span>
+            </li>
+
+            <li>
+              <a href="yardim.html"><i class="fa-regular fa-circle-dot"></i> Bize Ulaşın</a>
+            </li>
+          </ul>
+
+          <div class="footer-socials">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#">
+              <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 512 512" fill="currentColor">
+                <path
+                  d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z" />
+              </svg>
+            </a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Sözleşmeler</h4>
+          <ul class="footer-links">
+            <li>
+              <span class="footer-static-text"><i class="fa-regular fa-circle-dot"></i> Üyelik
+                Sözleşmesi</span>
+            </li>
+            <li>
+              <span class="footer-static-text"><i class="fa-regular fa-circle-dot"></i> Satış
+                Sözleşmesi</span>
+            </li>
+            <li>
+              <span class="footer-static-text"><i class="fa-regular fa-circle-dot"></i> Gizlilik
+                Sözleşmesi</span>
+            </li>
+            <li>
+              <span class="footer-static-text"><i class="fa-regular fa-circle-dot"></i> Kullanım
+                Koşulları</span>
+            </li>
+            <li>
+              <span class="footer-static-text"><i class="fa-regular fa-circle-dot"></i> KVKK</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Üye</h4>
+          <ul class="footer-links">
+            <li>
+              <a href="#"><i class="fa-regular fa-circle-dot"></i> Hesabım</a>
+            </li>
+            <li>
+              <a href="#"><i class="fa-regular fa-circle-dot"></i> Siparişlerim</a>
+            </li>
+            <li>
+              <a href="#"><i class="fa-regular fa-circle-dot"></i> Adres Bilgilerim</a>
+            </li>
+            <li>
+              <a href="#"><i class="fa-regular fa-circle-dot"></i> Sepetim</a>
+            </li>
+            <li>
+              <a href="#"><i class="fa-regular fa-circle-dot"></i> Favorilerim</a>
+            </li>
+            <li>
+              <a href="#"><i class="fa-regular fa-circle-dot"></i> Blog</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-col-wide">
+          <h4>Bizden Haberler</h4>
+          <form class="footer-newsletter-form">
+            <input type="email" placeholder="E-posta adresinizi yazın.." required />
+            <button type="submit">
+              <i class="fa-regular fa-envelope"></i>
+            </button>
+          </form>
+
+          <div class="footer-contact-cards">
+            <div class="contact-mini-card">
+              <div class="c-icon"><i class="fa-regular fa-envelope"></i></div>
+              <div class="c-info">
+                <h5>Geri Bildirim</h5>
+                <span>tanertabela@gmail.com</span>
+              </div>
+            </div>
+            <div class="contact-mini-card">
+              <div class="c-icon"><i class="fa-solid fa-headset"></i></div>
+              <div class="c-info">
+                <h5>Müşteri Hizmetleri</h5>
+                <span>0322 911 06 32</span>
+              </div>
+            </div>
+            <div class="contact-mini-card full-width">
+              <div class="c-icon">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div class="c-info">
+                <h5>Mağaza Adresi</h5>
+                <span>Gülbahçesi Mahallesi, 13428 Sokak No:17/14A
+                  Seyhan/Adana</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+      <div class="container bottom-bar-content">
+        <p>Copyright © 2026 - Tüm Hakları Saklıdır.</p>
+        <div class="security-badges">
+          <span><i class="fa-solid fa-shield-halved"></i> 256-Bit SSL Güvenli
+            Alışveriş</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="index.mjs"></script>
+  <div id="cartOverlay" class="cart-overlay"></div>
+  <div id="cartPanel" class="cart-panel">
+    <div class="cart-header">
+      <h3><i class="fa-solid fa-cart-shopping"></i> Sepetim (<span id="cartItemCount">0</span>)</h3>
+      <button onclick="closeCart()" class="close-cart-btn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="cart-items-container" id="cartItemsList"></div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Toplam:</span>
+        <span id="cartTotalPrice">0,00 TL</span>
+      </div>
+      <button class="checkout-btn" onclick="window.location.href='odeme.html'">Siparişi Tamamla</button>
+    </div>
+  </div>
+  <script src="auth.js"></script>
+  <script src="index.mjs"></script>
+</body>
+</body>
+
+</html>

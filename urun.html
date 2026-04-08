@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ürün Detayı - Taner Tabela</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .pdp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+    }
+
+    /* Galeri */
+    .pdp-gallery-main img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      object-fit: contain;
+      background: #fff;
+      max-height: 500px;
+      aspect-ratio: 4/3;
+    }
+
+    .pdp-thumbnails {
+      display: flex;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .pdp-thumbnails img {
+      width: 80px;
+      height: 80px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
+      object-fit: cover;
+      transition: 0.3s;
+    }
+
+    .pdp-thumbnails img.active,
+    .pdp-thumbnails img:hover {
+      border: 2px solid #3b82f6;
+      transform: translateY(-2px);
+    }
+
+    /* Ürün Bilgileri */
+    .pdp-title {
+      font-family: var(--font-title);
+      font-size: 2.2rem;
+      color: #0f172a;
+      margin: 0 0 15px 0;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    .badge-premium {
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .pdp-price-box {
+      background: #f8fafc;
+      padding: 25px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 25px;
+    }
+
+    .pdp-price {
+      font-size: 2.5rem;
+      color: #f97316;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .pdp-meta {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 25px 0;
+      font-size: 0.95rem;
+      color: #475569;
+      line-height: 1.8;
+    }
+
+    .pdp-meta i {
+      width: 20px;
+      color: #3b82f6;
+      margin-right: 10px;
+    }
+
+    /* ==========================================
+           AKSİYON BUTONLARI (Kusursuz Yükseklik ve Hizalama)
+           ========================================== */
+    .pdp-actions {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 15px;
+      align-items: center;
+    }
+
+    /* Miktar (Adet) Kutusu */
+    .qty-box {
+      display: flex;
+      align-items: center;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      overflow: hidden;
+      width: 140px;
+      height: 50px;
+      /* Sabit dolgun yükseklik */
+      flex-shrink: 0;
+      /* Ekran küçülse de daralmasını engeller */
+    }
+
+    .qty-box button {
+      background: #f8fafc;
+      border: none;
+      width: 45px;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1.5rem;
+      color: #0f172a;
+      transition: 0.2s;
+    }
+
+    .qty-box button:hover {
+      background: #e2e8f0;
+    }
+
+    .qty-box input {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      border: none;
+      font-size: 1.2rem;
+      font-weight: 800;
+      outline: none;
+      padding: 0;
+      margin: 0;
+      background-color: #ffffff;
+      color: #0f172a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .qty-box input::-webkit-outer-spin-button,
+    .qty-box input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .qty-box input[type=number] {
+      appearance: none; /* İşte bunu eklemeni istiyor */
+    }
+
+    /* Tüm Butonların Ortak İskeleti (Kalın ve Tıklanabilir) */
+    .btn-cart,
+    .btn-buy,
+    .btn-wp {
+      height: 50px;
+      /* Qty-box ile milimetrik aynı boy! */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      /* İkon ile yazı arası boşluk */
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    /* Özel Buton Renkleri */
+    .btn-cart {
+      flex: 1;
+      background: #0f172a;
+      color: white;
+    }
+
+    .btn-cart:hover {
+      background: #334155;
+      transform: translateY(-2px);
+    }
+
+    .btn-buy {
+      flex: 1;
+      background: #3b82f6;
+      color: white;
+    }
+
+    .btn-buy:hover {
+      background: #2563eb;
+      transform: translateY(-2px);
+    }
+
+    .btn-wp {
+      width: 100%;
+      background: #25d366;
+      color: white;
+      margin-top: 15px;
+      font-size: 1.15rem;
+    }
+
+    .btn-wp:hover {
+      background: #16a34a;
+      transform: translateY(-2px);
+    }
+
+    /* Mobil Görünüm (Ekran Daraldığında Mükemmel Uyum) */
+    @media (max-width: 900px) {
+      .pdp-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .pdp-actions {
+        flex-wrap: wrap;
+      }
+
+      /* Butonların alt alta inmesine izin verir */
+      .qty-box {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .qty-box button {
+        width: 60px;
+      }
+
+      /* Mobilde parmakla basması daha kolay olsun diye genişletir */
+      .btn-cart,
+      .btn-buy {
+        width: calc(50% - 7.5px);
+        flex: none;
+      }
+
+      /* Mobilde sepete ekle ve hemen al yan yana eşit dursun */
+    }
+
+    /* ==========================================
+           ALT SEKMELER (TABS) - KUSURSUZ GÖRÜNÜM
+           ========================================== */
+    .pdp-tab-headers {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      border-bottom: 2px solid #e2e8f0;
+      margin-bottom: 30px;
+      overflow-x: auto;
+    }
+
+    .pdp-tab-btn {
+      background: none;
+      border: none;
+      padding: 10px 0 15px 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #64748b;
+      cursor: pointer;
+      position: relative;
+      border-bottom: 3px solid transparent;
+      transition: 0.3s;
+      white-space: nowrap;
+    }
+
+    .pdp-tab-btn:hover {
+      color: #e11d48;
+      border-bottom-color: #e11d48;
+    }
+
+    .pdp-tab-btn.active {
+      color: #e11d48;
+      border-bottom: 3px solid #e11d48;
+    }
+
+    .pdp-tab-content {
+      display: none;
+      line-height: 1.8;
+      color: #475569;
+      font-size: 1.05rem;
+    }
+
+    .pdp-tab-content.active {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="global-top-bar"></div>
+  <header class="main-header">
+    <div class="container header-container">
+      <button class="mobile-menu-btn" id="mobileMenuBtn">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <a href="index.html" class="logo-svg-container">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" height="100%">
+          <defs>
+            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#3b82f6" />
+              <stop offset="100%" stop-color="#8b5cf6" />
+            </linearGradient>
+          </defs>
+          <g transform="translate(15, 15)">
+            <path
+              d="M 40,15 C 20,15 15,35 15,60 C 15,90 35,95 50,85 L 50,65 C 40,75 30,68 30,60 L 30,40 L 55,40 L 55,20 L 30,20 L 30,0 L 15,10 Z"
+              fill="#1a365d" />
+            <polygon points="5,20 20,5 25,25" fill="url(#logoGrad)" />
+            <polygon points="0,35 12,25 15,45" fill="#3b82f6" opacity="0.8" />
+            <polygon points="18,48 28,35 30,55" fill="#8b5cf6" opacity="0.9" />
+          </g>
+          <text x="85" y="45" font-family="'Montserrat', sans-serif" font-size="44" font-weight="800" fill="#1a365d"
+            letter-spacing="4">
+            TANER
+          </text>
+          <text x="88" y="80" font-family="'Montserrat', sans-serif" font-size="32" font-weight="300" fill="#64748b"
+            letter-spacing="10">
+            TABELA
+          </text>
+          <text x="90" y="105" font-family="'Brush Script MT', 'Segoe Script', cursive" font-size="18" font-weight="600"
+            fill="url(#logoGrad)" font-style="italic">
+            Türkiye'nin Tabela Mağazası
+          </text>
+        </svg>
+      </a>
+
+      <div class="search-wrapper" style="position: relative; width: 100%; max-width: 450px;">
+        <form id="globalSearchForm" class="search-box-modern">
+          <input type="text" id="globalSearchInput" name="q" placeholder="Tabela, neon, eczane ara..."
+            autocomplete="off" required>
+          <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </form>
+
+        <div id="liveSearchResults" class="live-search-dropdown"></div>
+      </div>
+
+      <nav class="quick-links-modern">
+        <a href="index.html"><i class="fa-solid fa-house"></i> Anasayfa</a>
+        <a href="kargo.html"><i class="fa-solid fa-truck-fast"></i> Kargom Nerede?</a>
+        <a href="yardim.html"><i class="fa-solid fa-circle-question"></i> Yardım</a>
+        <a href="sıparişlerim.html"><i class="fa-solid fa-box"></i> Siparişlerim</a>  
+      </nav>
+
+      <div class="header-actions">
+
+        <a href="giris.html" class="action-btn-modern" id="profilIkonu" title="Giriş Yap"
+          style="display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: inherit;">
+          <i class="fa-regular fa-user"></i>
+        </a>
+
+        <a href="#" class="nav-cart-btn" onclick="openCart(); return false;">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span id="navCartCount" class="cart-badge">0</span>
+        </a>
+
+      </div>
+
+      <nav class="mobile-dropdown" id="mobileDropdown">
+        <a href="index.html"><i class="fa-solid fa-house"></i> Anasayfa</a>
+        <a href="kargo.html"><i class="fa-solid fa-truck-fast"></i> Kargom Nerede?</a>
+        <a href="yardim.html"><i class="fa-solid fa-circle-question"></i> Yardım</a>
+        <a href="siparislerim.html"><i class="fa-solid fa-box"></i> Siparişlerim</a>
+      </nav>
+  </header>
+ 
+
+  <main class="container" style="margin-top: 40px; min-height: 60vh;">
+
+    <div id="loadingState" style="text-align: center; padding: 100px 0;">
+      <i class="fa-solid fa-spinner fa-spin" style="font-size: 3rem; color: #3b82f6;"></i>
+      <h3 style="margin-top: 15px; color: #64748b;">Ürün Bilgileri Getiriliyor...</h3>
+    </div>
+
+    <div id="errorState" style="display: none; text-align: center; padding: 100px 0;">
+      <i class="fa-solid fa-triangle-exclamation" style="font-size: 4rem; color: #ef4444;"></i>
+      <h2 style="margin-top: 20px; color: #0f172a;">Ürün Bulunamadı</h2>
+      <p style="color: #64748b;">Aradığınız ürün yayından kaldırılmış veya URL hatalı olabilir.</p>
+      <a href="index.html"
+        style="display: inline-block; background:#0f172a; color:#fff; padding: 12px 25px; border-radius: 8px; margin-top: 15px; text-decoration: none; font-weight: 600;">Anasayfaya
+        Dön</a>
+    </div>
+
+    <div class="pdp-grid" style="display: none;">
+
+      <div class="product-gallery">
+        <div class="pdp-gallery-main">
+          <img id="mainProductImage" src="" alt="Ürün Görseli">
+        </div>
+        <div class="pdp-thumbnails">
+          <img src="https://via.placeholder.com/600x600/f8fafc/3b82f6?text=Gorsel+1" class="thumb active"
+            onclick="changeImage(this)">
+          <img src="https://via.placeholder.com/600x600/e2e8f0/0f172a?text=Gorsel+2" class="thumb"
+            onclick="changeImage(this)">
+        </div>
+      </div>
+
+      <div class="product-info-panel">
+        <div class="breadcrumb" style="font-size: 0.9rem; color: #64748b; margin-bottom: 20px;">
+          <a href="index.html" style="color: #3b82f6; text-decoration: none; font-weight: 500;">Anasayfa</a> >
+          <span id="detailCategory" style="color: #0f172a;">...</span> >
+          <span id="detailSlug">...</span>
+        </div>
+
+        <div class="pdp-badges" style="margin-bottom: 20px; display:flex; gap:10px;">
+          <span class="badge-premium"><i class="fa-solid fa-truck-fast"></i> Ücretsiz Kargo</span>
+          <span class="badge-premium" style="background: #dcfce7; color: #166534;"><i class="fa-solid fa-shield"></i> 2
+            Yıl Garanti</span>
+        </div>
+
+        <h1 id="detailTitle" class="pdp-title">Ürün Yükleniyor...</h1>
+
+        <div class="pdp-price-box">
+          <span style="color: #10b981; font-weight: 700; font-size: 0.9rem; margin-bottom: 5px; display: block;"><i
+              class="fa-solid fa-percent"></i> Havale ile ödemede %3 İndirim</span>
+          <h2 id="detailPrice" class="pdp-price">0,00 TL</h2>
+          <span style="font-size: 0.85rem; color: #64748b;">KDV Dahil Fiyattır.</span>
+        </div>
+
+        <ul class="pdp-meta">
+          <li><i class="fa-solid fa-barcode"></i> <strong>Stok Kodu:</strong> TNR-Sistem</li>
+          <li><i class="fa-regular fa-clock"></i> <strong>Kargoya Veriliş:</strong> Bugün sipariş verirseniz yarın
+            kargoda.</li>
+        </ul>
+
+        <div class="pdp-actions">
+          <div class="qty-box">
+            <button onclick="decreaseQty()">-</button>
+            <input type="number" id="qtyInput" value="1" min="1" readonly>
+            <button onclick="increaseQty()">+</button>
+          </div>
+          <button type="button" class="btn-cart" onclick="sayfadanSepeteEkle(event, this)">
+            <i class="fa-solid fa-cart-plus"></i> Sepete Ekle
+          </button>
+          <button class="btn-buy"><i class="fa-solid fa-bolt"></i> Hemen Al</button>
+        </div>
+
+        <button class="btn-wp"><i class="fa-brands fa-whatsapp" style="font-size: 1.3rem;"></i> WhatsApp İle Sipariş
+          Ver</button>
+      </div>
+    </div>
+
+    <div class="pdp-tabs-container"
+      style="display: none; margin-top: 60px; border-top: 1px solid #e2e8f0; padding-top: 40px;">
+      <div class="pdp-tab-headers">
+        <button class="pdp-tab-btn active" onclick="sekmeDegistir(event, 'tab-detay')">Ürün Detayı</button>
+        <button class="pdp-tab-btn" onclick="sekmeDegistir(event, 'tab-kargo')">Kargo & Teslimat</button>
+        <button class="pdp-tab-btn" onclick="sekmeDegistir(event, 'tab-taksit')">Taksit Seçenekleri</button>
+      </div>
+
+      <div id="tab-detay" class="pdp-tab-content active">
+      </div>
+
+      <div id="tab-kargo" class="pdp-tab-content">
+        <h3 style="color: #0f172a; margin-top:0;">Teslimat Bilgileri</h3>
+        <p>Siparişleriniz özenle paketlenip, hasar görmeyecek şekilde ahşap veya sert karton kasalarda gönderilmektedir.
+          Türkiye'nin her yerine kargo güvencesiyle teslimat yapılmaktadır.</p>
+      </div>
+
+      <div id="tab-taksit" class="pdp-tab-content">
+        <h3 style="color: #0f172a; margin-top:0;">Ödeme Kolaylığı</h3>
+        <p>Tüm kredi kartlarına peşin fiyatına taksit ve havale/EFT işlemlerinde anında indirim avantajı sunulmaktadır.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="advanced-mega-footer">
+    <div class="footer-trust-badges container">
+      <div class="trust-item">
+        <div class="trust-icon">
+          <i class="fa-solid fa-turkish-lira-sign"></i>
+        </div>
+        <div class="trust-text">
+          <h4>Ekonomik Fiyat</h4>
+          <p>Tüm ürünlerde %3 indirim</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><i class="fa-solid fa-truck-fast"></i></div>
+        <div class="trust-text">
+          <h4>Sağlam Teslimat</h4>
+          <p>Siparişler güvenle adresinize ulaşır.</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon"><i class="fa-solid fa-headset"></i></div>
+        <div class="trust-text">
+          <h4>7/24 Destek</h4>
+          <p>Her zaman yanınızdayız.</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-icon">
+          <i class="fa-regular fa-circle-check"></i>
+        </div>
+        <div class="trust-text">
+          <h4>Kaliteli Üretim</h4>
+          <p>Ürünler profesyonelce üretilir.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-payment-strip">
+      <div class="container payment-brands">
+        <span><i class="fa-brands fa-cc-visa"></i> VISA</span>
+        <span><i class="fa-brands fa-cc-mastercard"></i> MasterCard</span>
+        <span><i class="fa-solid fa-credit-card"></i> Bonus</span>
+        <span><i class="fa-solid fa-credit-card"></i> Axess</span>
+        <span><i class="fa-solid fa-credit-card"></i> Maximum</span>
+        <span><i class="fa-solid fa-credit-card"></i> World</span>
+      </div>
+    </div>
+
+    <div class="footer-main-content container">
+      <div class="footer-grid-advanced">
+        <div class="footer-col">
+          <a href="#" class="logo-svg-container" style="display: block; margin-bottom: 20px">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" height="70px">
+              <defs>
+                <linearGradient id="logoGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#3b82f6" />
+                  <stop offset="100%" stop-color="#8b5cf6" />
+                </linearGradient>
+              </defs>
+              <g transform="translate(15, 15)">
+                <path
+                  d="M 40,15 C 20,15 15,35 15,60 C 15,90 35,95 50,85 L 50,65 C 40,75 30,68 30,60 L 30,40 L 55,40 L 55,20 L 30,20 L 30,0 L 15,10 Z"
+                  fill="#1a365d" />
+                <polygon points="5,20 20,5 25,25" fill="url(#logoGrad2)" />
+                <polygon points="0,35 12,25 15,45" fill="#3b82f6" opacity="0.8" />
+                <polygon points="18,48 28,35 30,55" fill="#8b5cf6" opacity="0.9" />
+              </g>
+              <text x="85" y="45" font-family="'Montserrat', sans-serif" font-size="44" font-weight="800" fill="#1a365d"
+                letter-spacing="4">
+                TANER
+              </text>
+              <text x="88" y="80" font-family="'Montserrat', sans-serif" font-size="32" font-weight="300" fill="#64748b"
+                letter-spacing="10">
+                TABELA
+              </text>
+              <text x="90" y="105" font-family="'Brush Script MT', 'Segoe Script', cursive" font-size="18"
+                font-weight="600" fill="url(#logoGrad2)" font-style="italic">
+                Türkiye'nin Tabela Mağazası
+              </text>
+            </svg>
+          </a>
+          <ul class="footer-links">
+            <li>
+              <span class="footer-static-text"><i class="fa-regular fa-circle-dot"></i> Güvenli
+                Alışveriş</span>
+            </li>
+            <li>
+              <span class="footer-static-text"><i class="fa-regular fa-circle-dot"></i> Hakkımızda</span>
+            </li>
+
+            <li>
+              <a href="yardim.html"><i class="fa-regular fa-circle-dot"></i> Bize Ulaşın</a>
+            </li>
+          </ul>
+
+          <div class="footer-socials">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#">
+              <svg xmlns="http://www.w3.org/2000/svg" height="1em" viewBox="0 0 512 512" fill="currentColor">
+                <path
+                  d="M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z" />
+              </svg>
+            </a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Sözleşmeler</h4>
+          <ul class="footer-links">
+            <li>
+              <span class="footer-static-text"><i class="fa-regular fa-circle-dot"></i> Üyelik
+                Sözleşmesi</span>
+            </li>
+            <li>
+              <span class="footer-static-text"><i class="fa-regular fa-circle-dot"></i> Satış
+                Sözleşmesi</span>
+            </li>
+            <li>
+              <span class="footer-static-text"><i class="fa-regular fa-circle-dot"></i> Gizlilik
+                Sözleşmesi</span>
+            </li>
+            <li>
+              <span class="footer-static-text"><i class="fa-regular fa-circle-dot"></i> Kullanım
+                Koşulları</span>
+            </li>
+            <li>
+              <span class="footer-static-text"><i class="fa-regular fa-circle-dot"></i> KVKK</span>
+            </li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Üye</h4>
+          <ul class="footer-links">
+            <li>
+              <a href="#"><i class="fa-regular fa-circle-dot"></i> Hesabım</a>
+            </li>
+            <li>
+              <a href="#"><i class="fa-regular fa-circle-dot"></i> Siparişlerim</a>
+            </li>
+            <li>
+              <a href="#"><i class="fa-regular fa-circle-dot"></i> Adres Bilgilerim</a>
+            </li>
+            <li>
+              <a href="#"><i class="fa-regular fa-circle-dot"></i> Sepetim</a>
+            </li>
+            <li>
+              <a href="#"><i class="fa-regular fa-circle-dot"></i> Favorilerim</a>
+            </li>
+            <li>
+              <a href="#"><i class="fa-regular fa-circle-dot"></i> Blog</a>
+            </li>
+          </ul>
+        </div>
+
+
+        <div class="footer-col footer-col-wide">
+          <h4>Bizden Haberler</h4>
+
+          <form class="footer-newsletter-form">
+            <input type="email" placeholder="E-posta adresinizi yazın.." required />
+            <button type="submit">
+              <i class="fa-regular fa-envelope"></i>
+            </button>
+          </form>
+
+          <div class="footer-contact-cards">
+            <div class="contact-mini-card">
+              <div class="c-icon"><i class="fa-regular fa-envelope"></i></div>
+              <div class="c-info">
+                <h5>Geri Bildirim</h5>
+                <span>tanertabela@gmail.com</span>
+              </div>
+            </div>
+            <div class="contact-mini-card">
+              <div class="c-icon"><i class="fa-solid fa-headset"></i></div>
+              <div class="c-info">
+                <h5>Müşteri Hizmetleri</h5>
+                <span>0322 911 06 32</span>
+              </div>
+            </div>
+            <div class="contact-mini-card full-width">
+              <div class="c-icon">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div class="c-info">
+                <h5>Mağaza Adresi</h5>
+                <span>Gülbahçesi Mahallesi, 13428 Sokak No:17/14A
+                  Seyhan/Adana</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+      <div class="container bottom-bar-content">
+        <p>Copyright © 2026 - Tüm Hakları Saklıdır.</p>
+        <div class="security-badges">
+          <span><i class="fa-solid fa-shield-halved"></i> 256-Bit SSL Güvenli
+            Alışveriş</span>
+        </div>*
+      </div>
+    </div>
+  </footer>
+  <script>
+    function changeImage(element) {
+      document.getElementById('mainProductImage').src = element.src;
+      document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+      element.classList.add('active');
+    }
+
+    function increaseQty() { document.getElementById('qtyInput').value++; }
+    function decreaseQty() {
+      let input = document.getElementById('qtyInput');
+      if (input.value > 1) input.value--;
+    }
+
+    function sekmeDegistir(evt, tabId) {
+      // 1. Tüm sekme içeriklerini gizle
+      document.querySelectorAll('.pdp-tab-content').forEach(c => {
+        c.classList.remove('active');
+      });
+
+      // 2. Tüm butonlardaki kırmızılığı SÖNDÜR
+      document.querySelectorAll('.pdp-tab-btn').forEach(b => {
+        b.classList.remove('active');
+      });
+
+      // 3. Tıklanan sekmeyi ve içeriği KIRMIZI YAP (yak)
+      document.getElementById(tabId).classList.add('active');
+      evt.currentTarget.classList.add('active');
+    }
+  </script>
+
+    
+
+
+ <div id="cartOverlay" class="cart-overlay"></div>
+    <div id="cartPanel" class="cart-panel">
+        <div class="cart-header">
+            <h3><i class="fa-solid fa-cart-shopping"></i> Sepetim (<span id="cartItemCount">0</span>)</h3>
+            <button onclick="closeCart()" class="close-cart-btn"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items-container" id="cartItemsList"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Toplam:</span>
+                <span id="cartTotalPrice">0,00 TL</span>
+            </div>
+            
+            <button class="checkout-btn" onclick="siparisiTamamla()">Siparişi Tamamla</button>
+            
+        </div>
+    </div>
+    
+
+    <script src="urun-detay.mjs"></script>
+    <script src="auth.js"></script>
+    <script src="index.mjs"></script>
+</body>
+</body>
+
+</html>

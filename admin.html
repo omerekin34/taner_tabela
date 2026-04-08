@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yönetim Paneli - Taner Tabela</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background: #f8fafc; padding: 20px; color: #0f172a; }
+        .admin-container { max-width: 1000px; margin: 20px auto; background: white; padding: 30px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        h2 { color: #0f172a; border-bottom: 2px solid #e2e8f0; padding-bottom: 15px; margin-bottom: 25px; display: flex; align-items: center; gap: 10px;}
+        h2 i { color: #3b82f6; }
+        
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #f1f5f9; }
+        th { background: #f8fafc; color: #64748b; font-weight: 600; border-radius: 8px 8px 0 0; }
+        .status-select { padding: 8px 12px; border-radius: 8px; border: 1px solid #cbd5e1; outline: none; font-family: inherit; }
+        
+        /* 3 Renk Buton Stilleri (Kaydet, Düzenle, Sil) */
+        .btn-update { background: #10b981; color: white; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.3s; }
+        .btn-update:hover { background: #059669; }
+        
+        .btn-edit { background: #f59e0b; color: white; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.3s; margin-right: 5px; }
+        .btn-edit:hover { background: #d97706; }
+        
+        .btn-delete { background: #ef4444; color: white; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; font-weight: 600; transition: 0.3s; }
+        .btn-delete:hover { background: #dc2626; }
+        
+        .product-info { display: flex; align-items: center; gap: 10px; }
+        .product-info img { width: 40px; height: 40px; border-radius: 6px; object-fit: cover; }
+
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        .form-group.full-width { grid-column: span 2; }
+        .form-group label { font-weight: 600; font-size: 0.9rem; color: #475569; }
+        .form-control { padding: 12px 15px; border: 1px solid #cbd5e1; border-radius: 8px; outline: none; font-family: inherit; transition: 0.3s; }
+        .form-control:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
+        .btn-submit { background: #3b82f6; color: white; border: none; padding: 15px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 1rem; width: 100%; transition: 0.3s; }
+        .btn-submit:hover { background: #2563eb; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+
+    <div class="admin-container">
+        <h2><i class="fa-solid fa-box-open"></i> Ürün Yönetim Paneli</h2>
+        <form id="addProductForm">
+            <input type="hidden" id="pId" value=""> 
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Ürün Adı:</label>
+                    <input type="text" id="pAd" class="form-control" placeholder="Örn: İsimli Neon Tabela" required>
+                </div>
+                <div class="form-group">
+                    <label>Fiyat (Sadece Rakam):</label>
+                    <input type="number" step="0.01" id="pFiyat" class="form-control" placeholder="Örn: 4500" required>
+                </div>
+                <div class="form-group">
+                    <label>Kategori:</label>
+                    <select id="pKategori" class="form-control" required>
+                        <option value="Eczane">Eczane Tabelası</option>
+                        <option value="Neon">Neon Tabela</option>
+                        <option value="Diş">Dişçi Tabelası</option>
+                        <option value="Genel">Genel Üretim</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Resim Linki (URL):</label>
+                    <input type="text" id="pResim" class="form-control" placeholder="Örn: img/neon.jpg" required>
+                </div>
+                <div class="form-group full-width">
+                    <label>Ürün Açıklaması:</label>
+                    <textarea id="pAciklama" class="form-control" rows="3" placeholder="Ürünün detaylarını buraya yazın..." required></textarea>
+                </div>
+                <div class="form-group full-width" style="flex-direction: row; align-items: center; gap: 10px;">
+                    <input type="checkbox" id="pSatistaMi" checked style="width: 20px; height: 20px; cursor: pointer;">
+                    <label style="cursor: pointer; margin:0;" for="pSatistaMi">Hemen Satışa Çıkar</label>
+                </div>
+            </div>
+            
+            <button type="submit" class="btn-submit" id="btnUrunEkle">
+                <i class="fa-solid fa-plus"></i> Ürünü Veritabanına Kaydet
+            </button>
+            <button type="button" id="btnIptal" style="display:none; background: #94a3b8; color: white; border: none; padding: 15px; border-radius: 8px; cursor: pointer; font-weight: 700; width: 100%; margin-top: 10px;" onclick="formuSifirla()">
+                İptal Et
+            </button>
+        </form>
+    </div>
+
+    <div class="admin-container">
+        <h2><i class="fa-solid fa-store"></i> Vitrin Yönetimi (Düzenle & Sil)</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Ürün Adı</th>
+                    <th>Fiyat</th>
+                    <th>İşlem</th>
+                </tr>
+            </thead>
+            <tbody id="adminProductList">
+                <tr><td colspan="4" style="text-align: center;">Ürünler Yükleniyor...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="admin-container">
+        <h2><i class="fa-solid fa-list-check"></i> Gelen Siparişler</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Sipariş No</th>
+                    <th>Ürün</th>
+                    <th>Tutar</th>
+                    <th>Durum İşlemi</th>
+                    <th>İşlem</th>
+                </tr>
+            </thead>
+            <tbody id="adminOrderList">
+                <tr><td colspan="5" style="text-align: center;">Siparişler Yükleniyor...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:5285/api'; 
+
+        // ==========================================
+        // 1. ÜRÜN EKLEME VEYA GÜNCELLEME MOTORU
+        // ==========================================
+        document.getElementById('addProductForm').addEventListener('submit', async function(e) {
+            e.preventDefault(); 
+            const btn = document.getElementById('btnUrunEkle');
+            const orjText = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> İşlem Yapılıyor...';
+            btn.disabled = true;
+
+            const pId = document.getElementById('pId').value; // ID varsa GÜNCELLE, yoksa EKLE
+
+            const urunVerisi = {
+                ad: document.getElementById('pAd').value,
+                fiyat: parseFloat(document.getElementById('pFiyat').value),
+                kategori: document.getElementById('pKategori').value,
+                resimUrl: document.getElementById('pResim').value,
+                aciklama: document.getElementById('pAciklama').value,
+                satistaMi: document.getElementById('pSatistaMi').checked
+            };
+
+            // Eğer pId doluysa URL'miz /urunler/3 olacak, boşsa sadece /urunler olacak
+            const islemTuru = pId ? 'PUT' : 'POST';
+            const endpoint = pId ? `${API_URL}/urunler/${pId}` : `${API_URL}/urunler`;
+
+            try {
+                const response = await fetch(endpoint, {
+                    method: islemTuru,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(urunVerisi)
+                });
+
+                if (response.ok) {
+                    alert(pId ? "Ürün başarıyla GÜNCELLENDİ!" : "Yeni ürün başarıyla EKLENDİ!");
+                    formuSifirla(); // Formu tertemiz yap
+                    vitriniYukle(); // Listeyi yenile
+                } else {
+                    alert("Veritabanına kayıt sırasında bir sorun oluştu.");
+                }
+            } catch (error) {
+                alert("Sunucuya ulaşılamadı.");
+            } finally {
+                btn.innerHTML = orjText;
+                btn.disabled = false;
+            }
+        });
+
+        // ==========================================
+        // 2. VİTRİN LİSTELEME, DÜZENLEME VE SİLME
+        // ==========================================
+        async function vitriniYukle() {
+            try {
+                const response = await fetch(`${API_URL}/urunler`);
+                const urunler = await response.json();
+                const tablo = document.getElementById('adminProductList');
+                
+                if (urunler.length === 0) {
+                    tablo.innerHTML = '<tr><td colspan="4" style="text-align: center;">Vitrinde ürün yok.</td></tr>';
+                    return;
+                }
+
+                let html = '';
+                urunler.forEach(urun => {
+                    html += `
+                    <tr>
+                        <td style="font-weight:bold; color:#64748b;">#${urun.id}</td>
+                        <td>
+                            <div class="product-info">
+                                <img src="${urun.resimUrl || 'img/placeholder.jpg'}" onerror="this.src='https://via.placeholder.com/40'">
+                                <span>${urun.ad}</span>
+                            </div>
+                        </td>
+                        <td style="font-weight:600;">${urun.fiyat.toLocaleString('tr-TR')} TL</td>
+                        <td>
+                            <button class="btn-edit" onclick="urunDuzenle(${urun.id})">
+                                <i class="fa-solid fa-pen"></i> Düzenle
+                            </button>
+                            <button class="btn-delete" onclick="urunSil(${urun.id})">
+                                <i class="fa-solid fa-trash"></i> Sil
+                            </button>
+                        </td>
+                    </tr>
+                    `;
+                });
+                tablo.innerHTML = html;
+            } catch (error) {
+                console.error("Vitrin yüklenemedi:", error);
+            }
+        }
+
+        // Tıklanan ürünün bilgilerini C#'tan alıp forma dolduran fonksiyon
+        async function urunDuzenle(id) {
+            try {
+                const response = await fetch(`${API_URL}/urunler/${id}`);
+                const urun = await response.json();
+
+                // Verileri forma doldur
+                document.getElementById('pId').value = urun.id;
+                document.getElementById('pAd').value = urun.ad;
+                document.getElementById('pFiyat').value = urun.fiyat;
+                document.getElementById('pKategori').value = urun.kategori || "Genel";
+                document.getElementById('pResim').value = urun.resimUrl || "";
+                document.getElementById('pAciklama').value = urun.aciklama || "";
+                document.getElementById('pSatistaMi').checked = urun.satistaMi;
+
+                // Butonun Rengini ve Yazısını Değiştir (Düzenleme Modu)
+                const btnEkle = document.getElementById('btnUrunEkle');
+                btnEkle.innerHTML = '<i class="fa-solid fa-pen-to-square"></i> Değişiklikleri Güncelle';
+                btnEkle.style.background = '#f59e0b'; // Turuncu
+                
+                document.getElementById('btnIptal').style.display = 'block';
+
+                // Formun en üstüne yumuşak bir şekilde kay
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            } catch(e) {
+                alert("Ürün bilgileri çekilirken bir hata oluştu!");
+            }
+        }
+
+        function formuSifirla() {
+            document.getElementById('addProductForm').reset();
+            document.getElementById('pId').value = ""; // ID'yi sıfırla
+            
+            // Butonu eski haline getir
+            const btnEkle = document.getElementById('btnUrunEkle');
+            btnEkle.innerHTML = '<i class="fa-solid fa-plus"></i> Ürünü Veritabanına Kaydet';
+            btnEkle.style.background = '#3b82f6'; // Mavi
+            
+            document.getElementById('btnIptal').style.display = 'none';
+        }
+
+        async function urunSil(id) {
+            if (!confirm("Bu ürünü silmek istediğinize emin misiniz?")) return;
+            try {
+                const response = await fetch(`${API_URL}/urunler/${id}`, { method: 'DELETE' });
+                if (response.ok) {
+                    alert("Ürün silindi!");
+                    vitriniYukle();
+                } else {
+                    alert("Silme başarısız!");
+                }
+            } catch (error) {
+                alert("Bağlantı hatası!");
+            }
+        }
+
+        // ==========================================
+        // 3. SİPARİŞ LİSTELEME
+        // ==========================================
+        async function siparisleriYukle() {
+            try {
+                const response = await fetch(`${API_URL}/siparisler`);
+                const siparisler = await response.json();
+                const tablo = document.getElementById('adminOrderList');
+                if (siparisler.length === 0) { tablo.innerHTML = '<tr><td colspan="5" style="text-align: center;">Henüz sipariş yok.</td></tr>'; return; }
+                let html = '';
+                siparisler.forEach(siparis => {
+                    html += `<tr>
+                        <td><strong>${siparis.orderNo}</strong><br><small style="color:#64748b;">${siparis.date}</small></td>
+                        <td><div class="product-info"><img src="${siparis.productImg}"><span style="font-size:0.9rem">${siparis.productTitle}</span></div></td>
+                        <td style="font-weight:600;">${siparis.totalPrice}</td>
+                        <td>
+                            <select id="select-${siparis.id}" class="status-select">
+                                <option value="processing|Hazırlanıyor" ${siparis.statusCode === 'processing' ? 'selected' : ''}>Hazırlanıyor</option>
+                                <option value="shipped|Kargoya Verildi" ${siparis.statusCode === 'shipped' ? 'selected' : ''}>Kargoya Verildi</option>
+                                <option value="delivered|Teslim Edildi" ${siparis.statusCode === 'delivered' ? 'selected' : ''}>Teslim Edildi</option>
+                            </select>
+                        </td>
+                        <td><button class="btn-update" onclick="durumGuncelle(${siparis.id})"><i class="fa-solid fa-check"></i> Kaydet</button></td>
+                    </tr>`;
+                });
+                tablo.innerHTML = html;
+            } catch (error) { console.error(error); }
+        }
+
+        async function durumGuncelle(id) {
+            const [yeniKod, yeniMetin] = document.getElementById(`select-${id}`).value.split('|'); 
+            try {
+                const response = await fetch(`${API_URL}/siparisler/${id}/durum`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ statusCode: yeniKod, statusText: yeniMetin })
+                });
+                if (response.ok) alert("Sipariş durumu güncellendi!");
+            } catch (error) { alert("Sunucu hatası!"); }
+        }
+
+        vitriniYukle();
+        siparisleriYukle();
+    </script>
+</body>
+</html>
